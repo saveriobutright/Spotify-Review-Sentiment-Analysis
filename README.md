@@ -77,8 +77,8 @@ Due to natural platform bias on Trustpilot (over 90% negative reviews), the supe
 ## Quick Start
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/saveriobutright/sentiment-review-analyzer.git
-cd sentiment-review-analyzer
+git clone https://github.com/saveriobutright/Spotify-Review-Sentiment-Analysis.git
+cd Spotify-Review-Sentiment-Analysis
 ```
 
 ### 2. Set up Virtual Environment & Dependencies
@@ -180,7 +180,7 @@ The current stable release is v1.0.0
 
 ## License
 
-JobRadar is available under the [MIT License](LICENSE).
+Spotify Review Sentiment Analysis is available under the [MIT License](LICENSE).
 
 ## Author
 
