@@ -33,7 +33,7 @@ python3 -m venv .venv
 
 Open [the dashboard](http://localhost:8501). On first launch, the app downloads the VADER lexicon if it is missing, so keep an internet connection available for that step.
 
-Browse the ratings and review distributions, then enter a short review in the interactive demo. The dashboard groups the bundled reviews using labels derived from star ratings. The interactive text box uses **VADER** to score new text. The [held-out evaluation](#classification-model-performance) reports results for the separate **TF-IDF + logistic regression** experiment.
+Browse the ratings and review distributions, then enter a short review in the interactive demo. The dashboard shows star-rating counts, the share labeled negative by rating, and a chart of saved logistic regression predictions. The interactive text box uses **VADER** to score new text. The [held-out evaluation](#classification-model-performance) reports results for the separate **TF-IDF + logistic regression** experiment.
 
 ## Architecture
 
@@ -93,9 +93,9 @@ With the virtual environment active, run:
 python -m pytest -q
 ```
 
-The six unit tests cover text normalization and star-rating-to-sentiment
-mapping. GitHub Actions runs them on pushes to `main` and pull requests
-targeting `main`.
+The tests cover text normalization, star-rating-to-sentiment mapping, and
+dashboard startup and text scoring with the bundled CSV. GitHub Actions runs
+them on pushes to `main` and pull requests targeting `main`.
 
 ## Project Structure
 ```
@@ -115,6 +115,7 @@ targeting `main`.
 │   ├── scraper.py
 │   └── nlp_processor.py
 └── tests/
+    ├── test_dashboard.py
     └── test_nlp.py
 ```
 ## Data Source and Attribution
