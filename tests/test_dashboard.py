@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 import nltk
@@ -14,7 +15,9 @@ def test_dashboard_loads_bundled_reviews_and_scores_text(monkeypatch):
         lambda: SimpleNamespace(polarity_scores=lambda text: {"compound": 0.8}),
     )
 
-    app = AppTest.from_file("app.py", default_timeout=20).run()
+    project_root = Path(__file__).resolve().parents[1]
+    monkeypatch.chdir(project_root)
+    app = AppTest.from_file(project_root / "app.py", default_timeout=20).run()
     assert not app.exception
     assert int(app.metric[0].value) > 0
 
