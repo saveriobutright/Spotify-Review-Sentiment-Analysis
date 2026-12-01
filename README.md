@@ -1,5 +1,6 @@
 # Spotify Review Sentiment Analysis
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/saveriobutright/Spotify-Review-Sentiment-Analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saveriobutright/Spotify-Review-Sentiment-Analysis/actions/workflows/ci.yml)
 
 
 An end-to-end data engineering pipeline and interactive NLP web dashboard for scraping, normalizing, and classifying Spotify customer feedback from Trustpilot.
@@ -59,13 +60,19 @@ Ratings collected from Trustpilot are normalized into target sentiment labels ac
 
 ### Classification Model Performance
 
-Due to natural platform bias on Trustpilot (over 90% negative reviews), the supervised `LogisticRegression` pipeline uses `class_weight='balanced'` and is evaluated using precision, recall, and F1-score:
+We used a stratified 75/25 split of 197 reviews. The TF-IDF vectorizer and logistic regression model were fitted on 147 training reviews.
+The results below are from the remaining 50 reviews.
 
-| Sentiment Class |  Precision | Recall  | F1-Score  |
-|:--------------:|:--------------:|:--------:|:------:|
-|  `Negative`   | 0.98 |  0.95  | 0.96 |
-|  `Neutral`    | 0.40 | 0.50 | 0.44 |
-|  `Positive`   | 0.85 | 0.80 | 0.82 |
+| Sentiment | Precision | Recall | F1 score | Support |
+| --- | ---: | ---: | ---: | ---: |
+| Negative | 0.90 | 1.00 | 0.95 | 45 |
+| Neutral | 0.00 | 0.00 | 0.00 | 1 |
+| Positive | 0.00 | 0.00 | 0.00 | 4 |
+
+The model predicted every test review as negative, matching the
+majority-class baseline at **90% accuracy**. Macro F1 was **0.32**.
+With only one neutral review and four positive reviews in the test set,
+these results offer limited evidence about performance on those classes.
 
 ## Requirements
 - Python 3.10 or higher
@@ -112,28 +119,16 @@ streamlit run app.py
 The web dashboard will be available at `http://localhost:8501`.
 
 ## Run the Tests
-Execute the automated test suite using `pytest`:
-  
-On Windows PowerShell:
-  ```powershell
-  pytest
-  ```
 
-On macOS or Linux:
+With the virtual environment active, run:
+
 ```bash
-pytest
+python -m pytest -q
 ```
 
-The test suite covers:
-- Text normalization and whitespace stripping;
-
-- Regex punctuation and special character removal;
-
-- Lowercase conversion consistency;
-
-- Label mapping logic from user ratings;
-
-- VADER lexicon inference response structure.
+The six unit tests cover text normalization and star-rating-to-sentiment
+mapping. GitHub Actions runs them on pushes to `main` and pull requests
+targeting `main`.
 
 ## Project Structure
 ```
